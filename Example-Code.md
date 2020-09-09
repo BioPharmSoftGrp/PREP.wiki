@@ -28,7 +28,7 @@ To run the app call the following in the new session:
 
 ```
 devtools::install() #install the app
-RunApp()
+Example1::RunApp()
 ```
 
 ## Example 2 - Create and run a standalone shiny app
@@ -57,7 +57,7 @@ AddModule("Simulation") #adding in the predefined simulation module
 AddModule("CustomModule") #adding a new "custom" module
 devtools::document() #update documentation
 devtools::install() #install app with new module
-RunApp()
+Example3::RunApp()
 ```
 
 The resulting app, should have tabs for "Home", "Simulation" and "CustomModule"
@@ -77,7 +77,7 @@ BaSS::AddModules(
 )
 devtools::document() #update documentation
 devtools::install() #install app with new module
-RunApp()
+Example4::RunApp()
 ```
 
 ## Example 5 - Custom Module Template loaded from a file
@@ -95,6 +95,6 @@ BaSS::AddModules(
 )
 devtools::document()
 devtools::install()
-RunApp()
+Example5::RunApp()
 
 ```
