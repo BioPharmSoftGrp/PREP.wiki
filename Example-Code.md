@@ -53,8 +53,8 @@ usethis::proj_activate("Example3")
 And call the `AddModule()` function in the new session:
 
 ```
-AddModule("Simulation") #adding in the predefined simulation module
-AddModule("CustomModule") #adding a new "custom" module
+BaSS::AddModule("Simulation") #adding in the predefined simulation module
+BaSS::AddModule("CustomModule") #adding a new "custom" module
 devtools::document() #update documentation
 devtools::install() #install app with new module
 Example3::RunApp()
