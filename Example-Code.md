@@ -1,21 +1,28 @@
 # Code examples for testing BaSS
 
+## Create App as Package
+```
 #testN<-0
-
 #Create default app as pacakge
 testN<-testN+1
 dir<-"/Users/jeremy/Sites/local/bass-test"
 proj<-paste0("testapp",testN)
 CreateApp(strDirectory =dir, strName=proj)
 usethis::proj_activate(paste0(dir,"/",proj))
+```
 
+## Create standalone app
+```
 #Create default app standalone
 testN<-testN+1
 dir<-"/Users/jeremy/Sites/local/bass-test"
 proj<-paste0("testapp",testN)
 CreateApp(strDirectory =dir, strName=proj, bPackage=FALSE)
 usethis::proj_activate(paste0(dir,"/",proj))
+```
 
+## Simple example with custom modules
+```
 #Create app with just a home page
 testN<-testN+1
 dir<-"/Users/jeremy/Sites/local/bass-test"
@@ -35,3 +42,6 @@ BaSS::Adddules(
     strModuleID="CustomTemplateNewModule",
     strNewModuleUITemplate=customUI
 )
+
+```
+
