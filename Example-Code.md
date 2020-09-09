@@ -62,14 +62,7 @@ The resulting app, should have tabs for "Home", "Simulation" and "CustomModule"
 
 ## Example 4 - Custom Module Template
 
-BaSS support custom module templates via the {whisker} package. 
-
-```
-CreateApp(strName="Example4", vModuleIDs=c("Home")) #vModuleIDs lets you select which of the pre-loaded modules should be included in your app
-usethis::proj_activate("Example4")
-```
-
-In the new session: 
+BaSS support custom module templates via the {whisker} package. First, create an app with `CreateApp()` (as shown above), then in the new session:
 
 ```
 #Add new module using a custom templates
