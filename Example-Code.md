@@ -1,5 +1,7 @@
 # Code examples for testing BaSS
 
+This page provides several code examples that can help you get started creating shiny applications in BaSS. 
+
 ## Set up
 
 Install and load BaSS as follows:
