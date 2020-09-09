@@ -1,49 +1,76 @@
 # Code examples for testing BaSS
 
-## Create App as Package
-```
-#testN<-0
-#Create default app as pacakge
-testN<-testN+1
-dir<-"/Users/jeremy/Sites/local/bass-test"
-proj<-paste0("testapp",testN)
-CreateApp(strDirectory =dir, strName=proj)
-usethis::proj_activate(paste0(dir,"/",proj))
-```
+## Set up
 
-## Create standalone app
-```
-#Create default app standalone
-testN<-testN+1
-dir<-"/Users/jeremy/Sites/local/bass-test"
-proj<-paste0("testapp",testN)
-CreateApp(strDirectory =dir, strName=proj, bPackage=FALSE)
-usethis::proj_activate(paste0(dir,"/",proj))
-```
-
-## Create App as Package and then add new tab 
+Install and load BaSS as follows:
 
 ```
-CreateApp(strName="myNewApp")
-usethis::proj_activate("myNewApp")
-AddModule("CustomTab")
-AddModule("AnotherTab")
+remotes::install_github("BioPharmSoftGrp/BaSS")
+library(BaSS)
 ```
 
-## Simple example with custom modules
+Unless noted, the examples below create new apps in your working directory, so call `setwd()` if desired before running these examples. Finally, while it's not required, we highly recommend using BaSS in RStudio since it makes switching between .rproj files very easy.  
+
+## Example 1 - Create and run an shiny app package
+
+To create an app saved as an R package, call: 
 
 ```
-#Create app with just a home page
-testN<-testN+1
-dir<-"/Users/jeremy/Sites/local/bass-test"
-proj<-paste0("testapp",testN)
-CreateApp(strDirectory =dir, strName=proj, vModuleIDs="Home")
-usethis::proj_activate(paste0(dir,"/",proj))
+CreateApp(strName="Example1")
+usethis::proj_activate("Example1") #Activate the project for your new app
+```
 
-#Add the simulation module and a new module using the default template
-BaSS::AddModules(vModuleID=c("Simulation","DefaultNewModule"))
+This should create a new folder in your working directory containing your app and open it in a new RStudio session. To run the app call the following in the new session: 
 
-#Add 1 new module using a custom templates
+```
+devtools::install() #install the app
+RunApp()
+```
+
+## Example 2 - Create and run a standalone shiny app
+
+We generally recommend creating apps within packages, but creating a standalone app is very similar. 
+
+```
+CreateApp(strName="Example2", strType="standalone")
+```
+
+Then browse to `/Example2/ShinyApp.R` and click "RunApp" to open the app. 
+
+## Example 3 - Add a tab to your app
+
+BaSS makes it easy to customize the tabs in your app. Just create a new app: 
+
+```
+CreateApp(strName="Example3", vModuleIDs=c("Home")) #vModuleIDs lets you select which of the pre-loaded modules should be included in your app
+usethis::proj_activate("Example3")
+```
+
+And call the `AddModule()` function in the new session:
+
+```
+AddModule("Simulation") #adding in the predefined simulation module
+AddModule("CustomModule") #adding a new "custom" module
+devtools::document() #update documentation
+devtools::install() #install app with new module
+RunApp()
+```
+
+The resulting app, should have tabs for "Home", "Simulation" and "CustomModule"
+
+## Example 4 - Custom Module Template
+
+BaSS support custom module templates via the {whisker} package. 
+
+```
+CreateApp(strName="Example4", vModuleIDs=c("Home")) #vModuleIDs lets you select which of the pre-loaded modules should be included in your app
+usethis::proj_activate("Example4")
+```
+
+In the new session: 
+
+```
+#Add new module using a custom templates
 customUI <- "{{MODULE_ID}}UI <- function(){
         return(span('this is a HIGHLY CUSTOMIZED placeholder for {{MODULE_ID}} module'))
         }"
@@ -51,31 +78,24 @@ BaSS::AddModules(
     strModuleID="CustomTemplateNewModule",
     strNewModuleUITemplate=customUI
 )
-
+devtools::document() #update documentation
+devtools::install() #install app with new module
+RunApp()
 ```
 
-## Intermediate example with custom module loaded from file
+## Example 5 - Custom Module Template loaded from a file
+
+Create an app with `CreateApp()` and in the new session:
 
 ```
-#Create app with just a home page
-testN<-testN+1
-dir<-"/Users/jeremy/Sites/local/bass-test"
-proj<-paste0("testapp",testN)
-CreateApp(strDirectory =dir, strName=proj, vModuleIDs="Home")
-usethis::proj_activate(paste0(dir,"/",proj))
-
-#-- TO BE RUN IN NEW SESSION --#
-
-#Add new module using a custom template loaded from files 
-customUI <- paste(readLines("/Users/jeremy/Sites/github/BaSS/inst/library/app/mod_DemoTemplateUI.R"),collapse="\n")
-customServer <- paste(readLines("/Users/jeremy/Sites/github/BaSS/inst/library/app/mod_DemoTemplateServer.R"),collapse="\n")
+BaSSPath <- "/Users/jeremy/Sites/github/BaSS/" #update with the path to your BaSS install
+customUI <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateUI.R")),collapse="\n")
+customServer <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateServer.R")),collapse="\n")
 BaSS::AddModules(
     strModuleID="CustomTemplateNewModuleFromFile",
     strNewModuleUITemplate=customUI,
     strNewModuleServerTemplate=customServer
 )
-
-#update docs to load new dependencies, rebuild the app and run it.
 devtools::document()
 devtools::install()
 RunApp()
