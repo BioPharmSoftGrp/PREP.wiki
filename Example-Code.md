@@ -72,7 +72,7 @@ customUI <- "{{MODULE_ID}}UI <- function(){
         return(span('this is a HIGHLY CUSTOMIZED placeholder for {{MODULE_ID}} module'))
         }"
 BaSS::AddModules(
-    strModuleID="CustomTemplateNewModule",
+    vModuleIDs=c("CustomTemplateNewModule"),
     strNewModuleUITemplate=customUI
 )
 devtools::document() #update documentation
@@ -89,7 +89,7 @@ BaSSPath <- "/Users/jeremy/Sites/github/BaSS/" #update with the path to your BaS
 customUI <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateUI.R")),collapse="\n")
 customServer <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateServer.R")),collapse="\n")
 BaSS::AddModules(
-    strModuleID="CustomTemplateNewModuleFromFile",
+    vModuleIDs=c("CustomTemplateNewModuleFromFile"),
     strNewModuleUITemplate=customUI,
     strNewModuleServerTemplate=customServer
 )
