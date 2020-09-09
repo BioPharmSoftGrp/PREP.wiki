@@ -21,7 +21,17 @@ CreateApp(strDirectory =dir, strName=proj, bPackage=FALSE)
 usethis::proj_activate(paste0(dir,"/",proj))
 ```
 
+## Create App as Package and then add new tab 
+
+```
+CreateApp(strName="myNewApp")
+usethis::proj_activate("myNewApp")
+AddModule("CustomTab")
+AddModule("AnotherTab")
+```
+
 ## Simple example with custom modules
+
 ```
 #Create app with just a home page
 testN<-testN+1
