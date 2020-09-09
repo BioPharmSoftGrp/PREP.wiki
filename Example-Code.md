@@ -22,7 +22,9 @@ CreateApp(strName="Example1")
 usethis::proj_activate("Example1") #Activate the project for your new app
 ```
 
-This should create a new folder in your working directory containing your app and open it in a new RStudio session. To run the app call the following in the new session: 
+This should create a new folder in your working directory containing your app and open it in a new RStudio session.  The proj_activate will open the R Studio project which is the same as opening it through File->Open Project... 
+
+To run the app call the following in the new session: 
 
 ```
 devtools::install() #install the app
