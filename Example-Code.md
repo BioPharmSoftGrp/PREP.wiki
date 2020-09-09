@@ -37,7 +37,7 @@ We generally recommend creating apps within packages, but creating a standalone 
 CreateApp(strName="Example2", strType="standalone")
 ```
 
-Then browse to `/Example2/ShinyApp.R` and click "RunApp" to open the app. 
+Then browse to `/Example2/ShinyApp.R` and click "Run App" in the RStudio header to open the app. 
 
 ## Example 3 - Add a tab to your app
 
