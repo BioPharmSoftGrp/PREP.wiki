@@ -34,14 +34,40 @@ usethis::proj_activate(paste0(dir,"/",proj))
 BaSS::AddModules(vModuleID=c("Simulation","DefaultNewModule"))
 
 #Add 1 new module using a custom templates
-library(stringr)
 customUI <- "{{MODULE_ID}}UI <- function(){
         return(span('this is a HIGHLY CUSTOMIZED placeholder for {{MODULE_ID}} module'))
         }"
-BaSS::Adddules(
+BaSS::AddModules(
     strModuleID="CustomTemplateNewModule",
     strNewModuleUITemplate=customUI
 )
 
 ```
 
+## Intermediate example with custom module loaded from file
+
+```
+#Create app with just a home page
+testN<-testN+1
+dir<-"/Users/jeremy/Sites/local/bass-test"
+proj<-paste0("testapp",testN)
+CreateApp(strDirectory =dir, strName=proj, vModuleIDs="Home")
+usethis::proj_activate(paste0(dir,"/",proj))
+
+#-- TO BE RUN IN NEW SESSION --#
+
+#Add new module using a custom template loaded from files 
+customUI <- paste(readLines("/Users/jeremy/Sites/github/BaSS/inst/library/app/mod_DemoTemplateUI.R"),collapse="\n")
+customServer <- paste(readLines("/Users/jeremy/Sites/github/BaSS/inst/library/app/mod_DemoTemplateServer.R"),collapse="\n")
+BaSS::AddModules(
+    strModuleID="CustomTemplateNewModuleFromFile",
+    strNewModuleUITemplate=customUI,
+    strNewModuleServerTemplate=customServer
+)
+
+#update docs to load new dependencies, rebuild the app and run it.
+devtools::document()
+devtools::install()
+RunApp()
+
+```
