@@ -73,7 +73,7 @@ customUI <- "{{MODULE_ID}}UI <- function(){
         }"
 BaSS::AddModules(
     vModuleIDs=c("CustomTemplateNewModule"),
-    strNewModuleUITemplate=customUI
+    strUITemplate=customUI
 )
 devtools::document() #update documentation
 devtools::install() #install app with new module
@@ -90,11 +90,23 @@ customUI <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateU
 customServer <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateServer.R")),collapse="\n")
 BaSS::AddModules(
     vModuleIDs=c("CustomTemplateNewModuleFromFile"),
-    strNewModuleUITemplate=customUI,
-    strNewModuleServerTemplate=customServer
+    strUITemplate=customUI,
+    strServerTemplate=customServer
 )
 devtools::document()
 devtools::install()
 Example5::RunApp()
+
+```
+
+## Example 6 - Custom Module with subtabs
+
+Create an app with `CreateApp()` and in the new session:
+
+```
+BaSS::AddTab("test1",vSubtabIDs=c("sub1","sub2"))
+devtools::document()
+devtools::install()
+Example6::RunApp()
 
 ```
