@@ -110,3 +110,19 @@ devtools::install()
 Example6::RunApp()
 
 ```
+
+## Example 7 - Module names with spaces and special characters
+
+As of v0.7, custom labels (with characters and special characters) are allowed when creating new modules. For example: 
+
+```
+CreateApp(strName="Example7", vModuleIDs=c("Home","Test A Module", "Special! Characters? Removed?!@"))
+usethis::proj_activate("Example7")
+
+# in new window
+BaSS::AddTab("test With!@#!@ Subtabs",vSubtabIDs=c("sub tab 1!@","!@ subtab2 !@"))
+BaSS::AddModule("On3 M0r3 M0d")
+devtools::document()
+devtools::install()
+Example7::RunApp()
+```
