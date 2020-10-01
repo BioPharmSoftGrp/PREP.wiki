@@ -28,6 +28,10 @@ library(BaSS)
 
 Unless noted, the examples below create new apps in your working directory, so call `setwd()` if desired before running these examples. Finally, while it's not required, we highly recommend using BaSS in RStudio since it makes switching between .Rproj files very easy. 
  
+# Examples
+
+The rest of the vignette is a 'cookbook' showing how to create a series of sample apps. We'll add new examples as additional functionality is added in future releases.
+
 ## Example 1 - Create and Run a Shiny App in a Package
 
 To create an app saved as an R package, call: 
@@ -60,11 +64,11 @@ We generally recommend creating apps within packages, but creating a standalone 
 CreateApp(strName="Example2", strType="standalone")
 ```
 
-Then browse to `/Example2/ShinyApp.R` and click "Run App" in the RStudio header to open the app. 
+Then browse to `/Example2/ShinyApp.R` and click "Run App" in the RStudio header to open the app. The app looks identical to the one shown above, but the code now lives in the `inst/` folder. Note that the following examples all use the package-based app, but similar logic applies when working with a standalone app - you'll generally want to add `strType="standalone` as an additional parameter when calling the helper functions discussed below. 
 
 ## Example 3 - Add a tab to your app
 
-BaSS makes it easy to customize the tabs in your app. Just create a new app: 
+BaSS makes it easy to customize the tabs in your app. First, create a new app: 
 
 ```
 CreateApp(strName="Example3", vModuleIDs=c("Home")) #vModuleIDs lets you select which of the pre-loaded modules should be included in your app
@@ -76,16 +80,31 @@ And call the `AddModule()` function in the new session:
 ```
 BaSS::AddModule("Simulation") #adding in the predefined simulation module
 BaSS::AddModule("CustomModule") #adding a new "custom" module
+
 devtools::document() #update documentation
 devtools::install() #install app with new module
 Example3::RunApp()
 ```
 
-The resulting app, should have tabs for "Home", "Simulation" and "CustomModule"
+The resulting app, has tabs for "Home", "Simulation" and "CustomModule". Note that special characters and spaces are also supported in module names, so something like `BaSS::AddModule("On3 M0r3 M0du!e")` also works just fine.
 
-## Example 4 - Custom Module Template
+## Example 4 - Custom Module with Subtabs
 
-BaSS support custom module templates via the {whisker} package. First, create an app with `CreateApp()` (as shown above), then in the new session:
+The `AddTab()` function is similar to `AddModules()`, but it also allows the creation of modules with subtabs. 
+
+First, create an app with `CreateApp()` and in the new session:
+
+```
+BaSS::AddTab("test1",vSubtabIDs=c("sub1","sub2"))
+devtools::document()
+devtools::install()
+Example4::RunApp()
+
+```
+
+## Example 5 - Custom Module Template
+
+You might've noticed that all of our modules look the same so far. That is expected since, BaSS uses the same template for all modules by default. BaSS does support custom module templates via the {whisker} package. First, create an app with `CreateApp()` (as shown above), then in the new session:
 
 ```
 #Add new module using a custom templates
@@ -98,15 +117,17 @@ BaSS::AddModules(
 )
 devtools::document() #update documentation
 devtools::install() #install app with new module
-Example4::RunApp()
+Example5::RunApp()
 ```
 
-## Example 5 - Custom Module Template loaded from a file
+## Example 6 - Custom Module Template Loaded from a File
 
-Create an app with `CreateApp()` and in the new session:
+Using a string to define a template isn't very flexible or reusable, but a similar process can be used to load a template from a file. The example below, demonstrates how this works by loading a template saved in the BaSS package, but you can just as easily load a template you've created and saved locally. 
+
+First, create an app with `CreateApp()` and in the new session:
 
 ```
-BaSSPath <- "/Users/jeremy/Sites/github/BaSS/" #update with the path to your BaSS install
+BaSSPath <- paste0(.libPaths[1],"/BaSS") # or update with the path to your BaSS install
 customUI <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateUI.R")),collapse="\n")
 customServer <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateServer.R")),collapse="\n")
 BaSS::AddModules(
@@ -116,34 +137,10 @@ BaSS::AddModules(
 )
 devtools::document()
 devtools::install()
-Example5::RunApp()
-
-```
-
-## Example 6 - Custom Module with subtabs
-
-Create an app with `CreateApp()` and in the new session:
-
-```
-BaSS::AddTab("test1",vSubtabIDs=c("sub1","sub2"))
-devtools::document()
-devtools::install()
 Example6::RunApp()
 
 ```
 
-## Example 7 - Module names with spaces and special characters
+## Example 7 - Shiny App with linked Calculations Package
 
-As of v0.7, custom labels (with characters and special characters) are allowed when creating new modules. For example: 
-
-```
-CreateApp(strName="Example7", vModuleIDs=c("Home","Test A Module", "Special! Characters? Removed?!@"))
-usethis::proj_activate("Example7")
-
-# in new window
-BaSS::AddTab("test With!@#!@ Subtabs",vSubtabIDs=c("sub tab 1!@","!@ subtab2 !@"))
-BaSS::AddModule("On3 M0r3 M0d")
-devtools::document()
-devtools::install()
-Example7::RunApp()
-```
+** coming soon **
