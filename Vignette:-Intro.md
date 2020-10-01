@@ -1,0 +1,149 @@
+# Intro to Biopharm pAckage for Shared Software (BaSS)
+
+The BaSS package makes it easy to create modular shiny applications and R packages. The key functions are:
+
+- `BaSS::CreateApp()` creates modular Shiny applications.
+- `BaSS::CreatePackage()` creates analytic R packages with no Shiny app included.
+- `BaSS::AddModules()` and `BaSS::AddTab()` add Shiny modules to existing apps created with BaSS.
+
+# Overview
+
+BaSS expands upon [many](https://r-pkgs.org/) [useful](https://usethis.r-lib.org/) [resources](https://thinkr-open.github.io/golem/) to allow users to create shells for R Packages and Shiny applications with minimal configuration.  BaSS is designed to be both accessible to new users and highly customizable by expert users. 
+
+The typical workflow is simple: 
+
+1. Call `CreatePackage()` or `CreateApp()` to create an R project with all of the needed pieces in a new directory. 
+2. Open the new project and customize your app using your normal development workflow.
+
+That's it! This vignette introduces the package by creating a series of shiny applications saved in R packages, starting with very simple examples before proceeding to more complex workflows that incorporate custom templates and standalone R packages for complex calculations. 
+
+# Set up
+
+Before running the examples below install and load BaSS as follows:
+
+```
+remotes::install_github("BioPharmSoftGrp/BaSS")
+library(BaSS)
+```
+
+Unless noted, the examples below create new apps in your working directory, so call `setwd()` if desired before running these examples. Finally, while it's not required, we highly recommend using BaSS in RStudio since it makes switching between .Rproj files very easy. 
+ 
+## Example 1 - Create and Run a Shiny App in a Package
+
+To create an app saved as an R package, call: 
+
+```
+CreateApp(strName="Example1")
+usethis::proj_activate("Example1") #Activate the project for your new app
+```
+
+This creates a new folder called "Example1" in your working directory that contains your app and then opens it in a new RStudio session.  Note that calling `proj_activate` to open the project is the same as opening it using the "File->Open Project" menu option in RStudio. 
+
+To run the app call the following in the new session: 
+
+```
+devtools::install() #install the app
+Example1::RunApp()
+```
+
+That's it! You've got a working, modular shiny app that looks like this:
+
+![image](https://user-images.githubusercontent.com/3680095/94833864-a375e380-03dd-11eb-8a92-11d6e263f5ef.png)
+ 
+As shown, the default app is built with several tabs, each of which is implemented as its own Shiny Module. All code for these modules (and for the app itself) is saved in the `/R` folder. The default app is populated with examples of typical UI/Server interactions, and includes a few features that may be useful in most apps, like a the theme switcher in the options subtab. The code will need to be customized based on the intended use for the new application. The main goal of this simple default application is to provide a working framework that makes it easy for beginner and intermediate shiny users to get started building modular shiny code. 
+
+## Example 2 - Create and run a standalone shiny app
+
+We generally recommend creating apps within packages, but creating a standalone app is very similar. 
+
+```
+CreateApp(strName="Example2", strType="standalone")
+```
+
+Then browse to `/Example2/ShinyApp.R` and click "Run App" in the RStudio header to open the app. 
+
+## Example 3 - Add a tab to your app
+
+BaSS makes it easy to customize the tabs in your app. Just create a new app: 
+
+```
+CreateApp(strName="Example3", vModuleIDs=c("Home")) #vModuleIDs lets you select which of the pre-loaded modules should be included in your app
+usethis::proj_activate("Example3")
+```
+
+And call the `AddModule()` function in the new session:
+
+```
+BaSS::AddModule("Simulation") #adding in the predefined simulation module
+BaSS::AddModule("CustomModule") #adding a new "custom" module
+devtools::document() #update documentation
+devtools::install() #install app with new module
+Example3::RunApp()
+```
+
+The resulting app, should have tabs for "Home", "Simulation" and "CustomModule"
+
+## Example 4 - Custom Module Template
+
+BaSS support custom module templates via the {whisker} package. First, create an app with `CreateApp()` (as shown above), then in the new session:
+
+```
+#Add new module using a custom templates
+customUI <- "{{MODULE_ID}}UI <- function(){
+        return(span('this is a HIGHLY CUSTOMIZED placeholder for {{MODULE_ID}} module'))
+        }"
+BaSS::AddModules(
+    vModuleIDs=c("CustomTemplateNewModule"),
+    strUITemplate=customUI
+)
+devtools::document() #update documentation
+devtools::install() #install app with new module
+Example4::RunApp()
+```
+
+## Example 5 - Custom Module Template loaded from a file
+
+Create an app with `CreateApp()` and in the new session:
+
+```
+BaSSPath <- "/Users/jeremy/Sites/github/BaSS/" #update with the path to your BaSS install
+customUI <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateUI.R")),collapse="\n")
+customServer <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateServer.R")),collapse="\n")
+BaSS::AddModules(
+    vModuleIDs=c("CustomTemplateNewModuleFromFile"),
+    strUITemplate=customUI,
+    strServerTemplate=customServer
+)
+devtools::document()
+devtools::install()
+Example5::RunApp()
+
+```
+
+## Example 6 - Custom Module with subtabs
+
+Create an app with `CreateApp()` and in the new session:
+
+```
+BaSS::AddTab("test1",vSubtabIDs=c("sub1","sub2"))
+devtools::document()
+devtools::install()
+Example6::RunApp()
+
+```
+
+## Example 7 - Module names with spaces and special characters
+
+As of v0.7, custom labels (with characters and special characters) are allowed when creating new modules. For example: 
+
+```
+CreateApp(strName="Example7", vModuleIDs=c("Home","Test A Module", "Special! Characters? Removed?!@"))
+usethis::proj_activate("Example7")
+
+# in new window
+BaSS::AddTab("test With!@#!@ Subtabs",vSubtabIDs=c("sub tab 1!@","!@ subtab2 !@"))
+BaSS::AddModule("On3 M0r3 M0d")
+devtools::document()
+devtools::install()
+Example7::RunApp()
+```
