@@ -5,6 +5,7 @@ The BaSS package makes it easy to create modular shiny applications and R packag
 - `BaSS::CreateApp()` creates modular Shiny applications.
 - `BaSS::CreatePackage()` creates analytic R packages with no Shiny app included.
 - `BaSS::AddModules()` and `BaSS::AddTab()` add Shiny modules to existing apps created with BaSS.
+- `BaSS::AddFunctionToPkg()` adds a new function with default headers and test file for testing the function.
 
 # Overview
 
