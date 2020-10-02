@@ -11,10 +11,17 @@ The BaSS package makes it easy to create modular shiny applications and R packag
 BaSS expands upon [many](https://r-pkgs.org/) [useful](https://usethis.r-lib.org/) [resources](https://thinkr-open.github.io/golem/) to allow users to create shells for R Packages and Shiny applications with minimal configuration.  BaSS is designed to be both accessible to new users and highly customizable by expert users. 
 
 The typical workflow is simple: 
+# [KW - Should we have CreateAppStandalone()?]#
 
-1. Call `CreatePackage()` or `CreateApp()` to create an R project with all of the needed pieces in a new directory. 
+## Option 1 - Function Calls
+1. Call `CreatePackage()`, `CreateApp()`  or `CreatePackage()` to create an R project with all of the needed pieces in a new directory. 
 2. Open the new project and customize your app using your normal development workflow.
 
+## Option 2 - Using R Studio
+1. Click File-> New Project -> New Directory 
+2. Choose BaSS Package (similar to CreatePackage()), BaSS Shiny as a Package (similar to CreateApp() ) or BaSS Shiny App (similar to CreateAppStandalone())
+3.  Enter the requested input.
+ 
 That's it! This vignette introduces the package by creating a series of shiny applications saved in R packages, starting with very simple examples before proceeding to more complex workflows that incorporate custom templates and standalone R packages for complex calculations. 
 
 # Set up
@@ -75,6 +82,7 @@ CreateApp(strName="Example3", vModuleIDs=c("Home")) #vModuleIDs lets you select 
 usethis::proj_activate("Example3")
 ```
 
+
 And call the `AddModule()` function in the new session:
 
 ```
@@ -98,9 +106,11 @@ First, create an app with `CreateApp()` and in the new session:
 BaSS::AddTab("test1",vSubtabIDs=c("sub1","sub2"))
 devtools::document()
 devtools::install()
-Example4::RunApp()
+Example4::RunApp()  # Make sure the new package name is Example4, eg CreateApp(strName="Example4")
+
 
 ```
+[ADD IMAGE HERE]
 
 ## Example 5 - Custom Module Template
 
@@ -144,3 +154,13 @@ Example6::RunApp()
 ## Example 7 - Shiny App with linked Calculations Package
 
 ** coming soon **
+
+## Example 8 - AddFunctionToPkg
+
+This function is useful when developing a calculation package.   
+
+```
+AddFunctionToPkg( "CalculatePValue", "This function computes the p-value of the desired test" )
+```
+
+As a result of the call above, a file named CalculatePValue.R ins created in the R directory and test-CalculatePValue.R is created in the tests/testthat directory.  This call uses a default templates that exports the function from the package and creates an empty test such that running the package tests will skip the test.   For more control and ability to change the default templates see the help for this funciton.  
