@@ -164,4 +164,4 @@ This function is useful when developing a calculation package.
 AddFunctionToPkg( "CalculatePValue", "This function computes the p-value of the desired test" )
 ```
 
-As a result of the call above, a file named CalculatePValue.R ins created in the R directory and test-CalculatePValue.R is created in the tests/testthat directory.  This call uses a default templates that exports the function from the package and creates an empty test such that running the package tests will skip the test.   For more control and ability to change the default templates see the help for this funciton.  
+As a result of the call above, a file named CalculatePValue.R is created in the R directory and file named test-CalculatePValue.R is created in the tests/testthat directory.  This call uses default templates with the function exported from the package and creates an empty test such that running the package tests will skip the test.   For more control and ability to change the default templates see the help for this function.  
