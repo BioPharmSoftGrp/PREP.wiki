@@ -83,7 +83,6 @@ CreateApp(strName="Example3", vModuleIDs=c("Home")) #vModuleIDs lets you select 
 usethis::proj_activate("Example3")
 ```
 
-
 And call the `AddModule()` function in the new session:
 
 ```
@@ -111,7 +110,8 @@ Example4::RunApp()  # Make sure the new package name is Example4, eg CreateApp(s
 
 
 ```
-[ADD IMAGE HERE]
+
+![Example4](https://user-images.githubusercontent.com/3680095/94923048-3c156d80-0489-11eb-80b7-4da874a5baaa.png)
 
 ## Example 5 - Custom Module Template
 
