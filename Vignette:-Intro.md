@@ -1,15 +1,18 @@
-# Intro to Biopharm pAckage for Shared Software (BaSS)
+# Intro to Packages fRom tEmPlates (PREP) 
 
-The BaSS package makes it easy to create modular shiny applications and R packages. The key functions are:
+# Motivation and Background 
+In the recent years, R Shiny apps have gained considerable momentum and have been utilized to develop many useful dashboards and user interfaces (UI) allowing non-programmers access to innovative tools.   Due to the ease of development of Shiny apps and lack of large scale examples, R developers often create a new shiny app in a single app.r file that contains both the ui and server elements.   For very small applications, a single file may be sufficient.   However, as a project grows, and capabilities expand in the app, a common practice is to separate the code into two files, one for the server object and one for the ui object.    This approach can lead a developer or team of developers down a path to an application with many lines of code, eg 15,000+, in a single file that can be extremely difficult to debug, test, maintain or expand.   This approach can also lead to a file with a mixture of UI/server related code in the same files as complex computational code.  
 
-- `BaSS::CreateApp()` creates modular Shiny applications.
-- `BaSS::CreatePackage()` creates analytic R packages with no Shiny app included.
-- `BaSS::AddModules()` and `BaSS::AddTab()` add Shiny modules to existing apps created with BaSS.
-- `BaSS::AddFunctionToPkg()` adds a new function with default headers and test file for testing the function.
+The PREP package makes it easy to create modular shiny applications and R packages. The key functions are:
+
+- `PREP::CreateApp()` creates modular Shiny applications.
+- `PREP::CreatePackage()` creates analytic R packages with no Shiny app included.
+- `PREP::AddModules()` and `PREP::AddTab()` add Shiny modules to existing apps created with PREP.
+- `PREP::AddFunctionToPkg()` adds a new function with default headers and test file for testing the function.
 
 # Overview
 
-BaSS expands upon [many](https://r-pkgs.org/) [useful](https://usethis.r-lib.org/) [resources](https://thinkr-open.github.io/golem/) to allow users to create shells for R Packages and Shiny applications with minimal configuration.  BaSS is designed to be both accessible to new users and highly customizable by expert users. 
+PREP expands upon [many](https://r-pkgs.org/) [useful](https://usethis.r-lib.org/) [resources](https://thinkr-open.github.io/golem/) to allow users to create shells for R Packages and Shiny applications with minimal configuration.  PREP is designed to be both accessible to new users and highly customizable by expert users. 
 
 The typical workflow is simple: 
 # [KW - Should we have CreateAppStandalone()?]#
