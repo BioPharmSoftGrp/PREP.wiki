@@ -21,21 +21,21 @@ The typical workflow is simple:
 
 ## Option 2 - Using R Studio
 1. Click File-> New Project -> New Directory 
-2. Choose BaSS Package (similar to CreatePackage()), BaSS Shiny as a Package (similar to CreateApp() ) or BaSS Shiny App (similar to CreateAppStandalone())
+2. Choose PREP Package (similar to CreatePackage()), PREP Shiny as a Package (similar to CreateApp() ) or PREP Shiny App (similar to CreateAppStandalone())
 3.  Enter the requested input.
  
 That's it! This vignette introduces the package by creating a series of shiny applications saved in R packages, starting with very simple examples before proceeding to more complex workflows that incorporate custom templates and standalone R packages for complex calculations. 
 
 # Set up
 
-Before running the examples below install and load BaSS as follows:
+Before running the examples below install and load PREP as follows:
 
 ```
-remotes::install_github("BioPharmSoftGrp/BaSS")
-library(BaSS)
+remotes::install_github("BioPharmSoftGrp/PREP")
+library(PREP)
 ```
 
-Unless noted, the examples below create new apps in your working directory, so call `setwd()` if desired before running these examples. Finally, while it's not required, we highly recommend using BaSS in RStudio since it makes switching between .Rproj files very easy. 
+Unless noted, the examples below create new apps in your working directory, so call `setwd()` if desired before running these examples. Finally, while it's not required, we highly recommend using PREP in RStudio since it makes switching between .Rproj files very easy. 
  
 # Examples
 
@@ -77,7 +77,7 @@ Then browse to `/Example2/ShinyApp.R` and click "Run App" in the RStudio header 
 
 ## Example 3 - Add a tab to your app
 
-BaSS makes it easy to customize the tabs in your app. First, create a new app: 
+PREP makes it easy to customize the tabs in your app. First, create a new app: 
 
 ```
 CreateApp(strName="Example3", vModuleIDs=c("Home")) #vModuleIDs lets you select which of the pre-loaded modules should be included in your app
@@ -87,15 +87,15 @@ usethis::proj_activate("Example3")
 And call the `AddModule()` function in the new session:
 
 ```
-BaSS::AddModule("Simulation") #adding in the predefined simulation module
-BaSS::AddModule("CustomModule") #adding a new "custom" module
+PREP::AddModule("Simulation") #adding in the predefined simulation module
+PREP::AddModule("CustomModule") #adding a new "custom" module
 
 devtools::document() #update documentation
 devtools::install() #install app with new module
 Example3::RunApp()
 ```
 
-The resulting app, has tabs for "Home", "Simulation" and "CustomModule". Note that special characters and spaces are also supported in module names, so something like `BaSS::AddModule("On3 M0r3 M0du!e")` also works just fine.
+The resulting app, has tabs for "Home", "Simulation" and "CustomModule". Note that special characters and spaces are also supported in module names, so something like `PREP::AddModule("On3 M0r3 M0du!e")` also works just fine.
 
 ## Example 4 - Custom Module with Subtabs
 
@@ -104,7 +104,7 @@ The `AddTab()` function is similar to `AddModules()`, but it also allows the cre
 First, create an app with `CreateApp()` and in the new session:
 
 ```
-BaSS::AddTab("test1",vSubtabIDs=c("sub1","sub2"))
+PREP::AddTab("test1",vSubtabIDs=c("sub1","sub2"))
 devtools::document()
 devtools::install()
 Example4::RunApp()  # Make sure the new package name is Example4, eg CreateApp(strName="Example4")
@@ -116,14 +116,14 @@ Example4::RunApp()  # Make sure the new package name is Example4, eg CreateApp(s
 
 ## Example 5 - Custom Module Template
 
-You might've noticed that all of our modules look the same so far. That is expected since, BaSS uses the same template for all modules by default. BaSS does support custom module templates via the {whisker} package. First, create an app with `CreateApp()` (as shown above), then in the new session:
+You might've noticed that all of our modules look the same so far. That is expected since, PREP uses the same template for all modules by default. PREP does support custom module templates via the {whisker} package. First, create an app with `CreateApp()` (as shown above), then in the new session:
 
 ```
 #Add new module using a custom templates
 customUI <- "{{MODULE_ID}}UI <- function(){
         return(span('this is a HIGHLY CUSTOMIZED placeholder for {{MODULE_ID}} module'))
         }"
-BaSS::AddModules(
+PREP::AddModules(
     vModuleIDs=c("CustomTemplateNewModule"),
     strUITemplate=customUI
 )
@@ -134,15 +134,15 @@ Example5::RunApp()
 
 ## Example 6 - Custom Module Template Loaded from a File
 
-Using a string to define a template isn't very flexible or reusable, but a similar process can be used to load a template from a file. The example below, demonstrates how this works by loading a template saved in the BaSS package, but you can just as easily load a template you've created and saved locally. 
+Using a string to define a template isn't very flexible or reusable, but a similar process can be used to load a template from a file. The example below, demonstrates how this works by loading a template saved in the PREP package, but you can just as easily load a template you've created and saved locally. 
 
 First, create an app with `CreateApp()` and in the new session:
 
 ```
-BaSSPath <- paste0(.libPaths[1],"/BaSS") # or update with the path to your BaSS install
-customUI <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateUI.R")),collapse="\n")
-customServer <- paste(readLines(paste0(BaSSPath,"/inst/library/app/mod_DemoTemplateServer.R")),collapse="\n")
-BaSS::AddModules(
+PREPPath <- paste0(.libPaths[1],"/PREP") # or update with the path to your PREP install
+customUI <- paste(readLines(paste0(PREPPath,"/inst/library/app/mod_DemoTemplateUI.R")),collapse="\n")
+customServer <- paste(readLines(paste0(PREPPath,"/inst/library/app/mod_DemoTemplateServer.R")),collapse="\n")
+PREP::AddModules(
     vModuleIDs=c("CustomTemplateNewModuleFromFile"),
     strUITemplate=customUI,
     strServerTemplate=customServer
