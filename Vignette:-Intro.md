@@ -1,7 +1,7 @@
-# Intro to Packages fRom tEmPlates (PREP) 
-
-# Motivation and Background 
+# Packages fRom tEmPlates (PREP) - Motivation and Background 
 In the recent years, R Shiny apps have gained considerable momentum and have been utilized to develop many useful dashboards and user interfaces (UI) allowing non-programmers access to innovative tools.   Due to the ease of development of Shiny apps and lack of large scale examples, R developers often create a new shiny app in a single app.r file that contains both the ui and server elements.   For very small applications, a single file may be sufficient.   However, as a project grows, and capabilities expand in the app, a common practice is to separate the code into two files, one for the server object and one for the ui object.    This approach can lead a developer or team of developers down a path to an application with many lines of code, eg 15,000+, in a single file that can be extremely difficult to debug, test, maintain or expand.   This approach can also lead to a file with a mixture of UI/server related code in the same files as complex computational code.  
+
+#Introduction
 
 The PREP package makes it easy to create modular shiny applications and R packages. The key functions are:
 
