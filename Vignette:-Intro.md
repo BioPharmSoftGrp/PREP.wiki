@@ -1,6 +1,7 @@
 # Packages fRom tEmPlates (PREP) - Intro
 
 ## Motivation and Background 
+
 In the recent years, R Shiny apps have gained considerable momentum and have been utilized to develop many useful dashboards and user interfaces (UI) allowing non-programmers access to innovative tools.   Due to the ease of development of Shiny apps and lack of large scale examples, R developers often create a new shiny app in a single app.r file that contains both the ui and server elements.   For very small applications, a single file may be sufficient.   However, as a project grows, and capabilities expand in the app, a common practice is to separate the code into two files, one for the server object and one for the ui object.    This approach can lead a developer or team of developers down a path to an application with many lines of code, eg 15,000+, in a single file that can be extremely difficult to debug, test, maintain or expand.   This approach can also lead to a file with a mixture of UI/server related code in the same files as complex computational code.  
 
 The PREP package makes it easy to create modular shiny applications and R packages. The key functions are:
@@ -16,18 +17,18 @@ PREP expands upon [many](https://r-pkgs.org/) [useful](https://usethis.r-lib.org
 
 PREP provides 2 simple workflows to make new projects.
 
-## Workflow 1 - Function Calls
+### Workflow 1 - Function Calls
 1. Call `CreatePackage()`, `CreateApp()`  or `CreatePackage()` to create an R project with all of the needed pieces in a new directory. 
 2. Open the new project and customize your app using your normal development workflow.
 
-## Workflow 2 - Using R Studio
+### Workflow 2 - Using R Studio
 1. Click File-> New Project -> New Directory 
 2. Choose PREP Package (similar to CreatePackage()), PREP Shiny as a Package (similar to CreateApp() ) or PREP Shiny App (similar to CreateAppStandalone())
 3.  Enter the requested input.
  
 That's it! This vignette introduces the package by creating a series of shiny applications saved in R packages, starting with very simple examples before proceeding to more complex workflows. 
 
-# Set up
+## Set up
 
 Before running the examples below install and load PREP as follows:
 
@@ -38,11 +39,11 @@ library(PREP)
 
 Unless noted, the examples below create new apps in your working directory, so call `setwd()` if desired before running these examples. Finally, while it's not required, we highly recommend using PREP in RStudio since it makes switching between .Rproj files very easy. 
  
-# Examples
+## Examples
 
 The rest of the vignette is a 'cookbook' showing how to create a series of sample apps. We'll add new examples as additional functionality is added in future releases.
 
-## Example 1 - Create and Run a Shiny App in a Package
+### Example 1 - Create and Run a Shiny App in a Package
 
 To create an app saved as an R package, call: 
 
@@ -66,7 +67,7 @@ That's it! You've got a working, modular shiny app that looks like this:
  
 As shown, the default app is built with several tabs, each of which is implemented as its own Shiny Module. All code for these modules (and for the app itself) is saved in the `/R` folder. The default app is populated with examples of typical UI/Server interactions, and includes a few features that may be useful in most apps, like a the theme switcher in the options subtab. The code will need to be customized based on the intended use for the new application. The main goal of this simple default application is to provide a working framework that makes it easy for beginner and intermediate shiny users to get started building modular shiny code. 
 
-## Example 2 - Create and run a standalone shiny app
+### Example 2 - Create and run a standalone shiny app
 
 We generally recommend creating apps within packages, but creating a standalone app is very similar. 
 
@@ -76,7 +77,7 @@ CreateApp(strName="Example2", strType="standalone")
 
 Then browse to `/Example2/ShinyApp.R` and click "Run App" in the RStudio header to open the app. The app looks identical to the one shown above, but the code now lives in the `inst/` folder. Note that the following examples all use the package-based app, but similar logic applies when working with a standalone app - you'll generally want to add `strType="standalone` as an additional parameter when calling the helper functions discussed below. 
 
-## Example 3 - Add a tab to your app
+### Example 3 - Add a tab to your app
 
 PREP makes it easy to customize the tabs in your app. First, create a new app: 
 
@@ -98,7 +99,7 @@ Example3::RunApp()
 
 The resulting app, has tabs for "Home", "Simulation" and "CustomModule". Note that special characters and spaces are also supported in module names, so something like `PREP::AddModule("On3 M0r3 M0du!e")` also works just fine.
 
-## Example 4 - Custom Module with Subtabs
+### Example 4 - Custom Module with Subtabs
 
 The `AddTab()` function is similar to `AddModules()`, but it also allows the creation of modules with subtabs. 
 
@@ -109,13 +110,11 @@ PREP::AddTab("test1",vSubtabIDs=c("sub1","sub2"))
 devtools::document()
 devtools::install()
 Example4::RunApp()  # Make sure the new package name is Example4, eg CreateApp(strName="Example4")
-
-
 ```
 
 ![Example4](https://user-images.githubusercontent.com/3680095/94923048-3c156d80-0489-11eb-80b7-4da874a5baaa.png)
 
-## Example 5 - Custom Module Template
+### Example 5 - Custom Module Template
 
 You might've noticed that all of our modules look the same so far. That is expected since, PREP uses the same template for all modules by default. PREP does support custom module templates via the {whisker} package. First, create an app with `CreateApp()` (as shown above), then in the new session:
 
@@ -133,13 +132,13 @@ devtools::install() #install app with new module
 Example5::RunApp()
 ```
 
-## Example 6 - Custom Module Template Loaded from a File
+### Example 6 - Custom Module Template Loaded from a File
 
 Using a string to define a template isn't very flexible or reusable, but a similar process can be used to load a template from a file. The example below, demonstrates how this works by loading a template saved in the PREP package, but you can just as easily load a template you've created and saved locally. 
 
 First, create an app with `CreateApp()` and in the new session:
-
 ```
+
 PREPPath <- paste0(.libPaths[1],"/PREP") # or update with the path to your PREP install
 customUI <- paste(readLines(paste0(PREPPath,"/inst/library/app/mod_DemoTemplateUI.R")),collapse="\n")
 customServer <- paste(readLines(paste0(PREPPath,"/inst/library/app/mod_DemoTemplateServer.R")),collapse="\n")
@@ -154,7 +153,7 @@ Example6::RunApp()
 
 ```
 
-## Example 7 - AddFunctionToPkg
+### Example 7 - AddFunctionToPkg
 
 This function is useful when developing a calculation package.   
 
