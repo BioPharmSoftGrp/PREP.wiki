@@ -1,4 +1,6 @@
-# Packages fRom tEmPlates (PREP) - Motivation and Background 
+# Packages fRom tEmPlates (PREP) - Intro
+
+## Motivation and Background 
 In the recent years, R Shiny apps have gained considerable momentum and have been utilized to develop many useful dashboards and user interfaces (UI) allowing non-programmers access to innovative tools.   Due to the ease of development of Shiny apps and lack of large scale examples, R developers often create a new shiny app in a single app.r file that contains both the ui and server elements.   For very small applications, a single file may be sufficient.   However, as a project grows, and capabilities expand in the app, a common practice is to separate the code into two files, one for the server object and one for the ui object.    This approach can lead a developer or team of developers down a path to an application with many lines of code, eg 15,000+, in a single file that can be extremely difficult to debug, test, maintain or expand.   This approach can also lead to a file with a mixture of UI/server related code in the same files as complex computational code.  
 
 The PREP package makes it easy to create modular shiny applications and R packages. The key functions are:
@@ -8,23 +10,22 @@ The PREP package makes it easy to create modular shiny applications and R packag
 - `PREP::AddModules()` and `PREP::AddTab()` add Shiny modules to existing apps created with PREP.
 - `PREP::AddFunctionToPkg()` adds a new function with default headers and test file for testing the function.
 
-# Overview
+## Overview
 
 PREP expands upon [many](https://r-pkgs.org/) [useful](https://usethis.r-lib.org/) [resources](https://thinkr-open.github.io/golem/) to allow users to create shells for R Packages and Shiny applications with minimal configuration.  PREP is designed to be both accessible to new users and highly customizable by expert users. 
 
-The typical workflow is simple: 
-# [KW - Should we have CreateAppStandalone()?]#
+PREP provides 2 simple workflows to make new projects.
 
-## Option 1 - Function Calls
+## Workflow 1 - Function Calls
 1. Call `CreatePackage()`, `CreateApp()`  or `CreatePackage()` to create an R project with all of the needed pieces in a new directory. 
 2. Open the new project and customize your app using your normal development workflow.
 
-## Option 2 - Using R Studio
+## Workflow 2 - Using R Studio
 1. Click File-> New Project -> New Directory 
 2. Choose PREP Package (similar to CreatePackage()), PREP Shiny as a Package (similar to CreateApp() ) or PREP Shiny App (similar to CreateAppStandalone())
 3.  Enter the requested input.
  
-That's it! This vignette introduces the package by creating a series of shiny applications saved in R packages, starting with very simple examples before proceeding to more complex workflows that incorporate custom templates and standalone R packages for complex calculations. 
+That's it! This vignette introduces the package by creating a series of shiny applications saved in R packages, starting with very simple examples before proceeding to more complex workflows. 
 
 # Set up
 
@@ -153,11 +154,7 @@ Example6::RunApp()
 
 ```
 
-## Example 7 - Shiny App with linked Calculations Package
-
-** coming soon **
-
-## Example 8 - AddFunctionToPkg
+## Example 7 - AddFunctionToPkg
 
 This function is useful when developing a calculation package.   
 
