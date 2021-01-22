@@ -30,8 +30,8 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
     - `mkdir .github`
     - `mkdir .github/workflows`
 9. Download the GitHub action YAML files from PREP to your repo with the following commands: 
-    - `curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-dev.yaml" > "./.github/workflows/R-build-dev.yaml"
-    - `curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-dev.yaml" > "./.github/workflows/R-build-master.yaml"
+    - `curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-dev.yaml" > "./.github/workflows/R-build-dev.yaml"`
+    - `curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-dev.yaml" > "./.github/workflows/R-build-master.yaml"`
 10. Commit and push the code to your new branch
     - `git add -A`
     - `git commit -a -m "set up autobuild for GitHub actions`
