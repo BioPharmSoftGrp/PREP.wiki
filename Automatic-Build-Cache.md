@@ -17,8 +17,9 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
 3. Run `git status` and make sure all code is committed!
 4. Initialize the new `autobuild` branch with it's own (empty) file tree with the commands below. This is where the .tar.gz files will love. See [this article](http://sangsoonam.github.io/2019/02/08/using-git-worktree-to-deploy-github-pages.html) for more details of a similar application. Use the following commands:
     - `git checkout --orphan autobuild`
-    - `git reset --hard`
+    - delete all files in the directory with `git reset --hard`  and/or `rm -r *`
     - `git commit --allow-empty -m "Init autobuild"`
+    - `git push --set-upstream origin autobuild`
 5. Switch back to your previous branch
     - `git checkout -b implement-autobuild`
 6. Mount the branch in to a subdirectory using `git worktree` (make sure the subdirectory is empty first!).
