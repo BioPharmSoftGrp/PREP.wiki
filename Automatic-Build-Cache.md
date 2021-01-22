@@ -22,7 +22,7 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
 5. Switch back to your previous branch
     - `git checkout -b implement-autobuild`
 6. Mount the branch in to a subdirectory using `git worktree` (make sure the subdirectory is empty first!).
-    - `rm -rf _build`
+    - `rm -rf build`
     - `git worktree add build autobuild`
 7. Add your new subdirectory to `.gitignore`
     - `echo "build" >> .gitignore`
