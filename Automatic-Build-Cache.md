@@ -53,7 +53,7 @@ Set up automatic builds whenever code is pushed to `Dev` or `master` branches us
 Confirm that actions ran as expected on pushes to the `implement-autobuild` branch, and that there is a `.tar.gz` file in the `dev` folder of the `autobuild` branch. If additional confirmation is desired, you can manually trigger the github action or push another commit to this branch, and confirm that the action is re-run. 
 ```
 
-Appendix 2 - Set-up script
+## Appendix 2 - Set-up script
 
 ```
 
