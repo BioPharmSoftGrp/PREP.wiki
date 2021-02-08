@@ -8,9 +8,9 @@ These actions are easy to set up for other repos using the Step-by-Step instruct
 
 Note that the .tar.gz files are named using the package name and version from the DESCRIPTION file. So if multiple pushes are made without changing the version, duplicate .tar.gz files are created. Those duplicates are disregarded for the `master` branch, but are used to overwrite existing files in `autobuild` for the `dev` branch.  
 
-## Step-by-Step
+This automated cache can be set up for any R package hosted on GitHub. We may eventually automate this with an R helper function (like [`usethis::use_github_actions()`](https://usethis.r-lib.org/reference/github_actions.html)), but for now you can set up a build cache from the command line using the steps below. Scroll to Appendix 2 for a set-up script with no additional details
 
-This automated cache can be set up for any R package hosted on GitHub. We may eventually automate this with an R helper function (like [`usethis::use_github_actions()`](https://usethis.r-lib.org/reference/github_actions.html)), but for now you can set up a build cache from the command line using these steps:
+## Set Step-by-Step
 
 1. Open `terminal` (or your command line utility of choice) and navigate to the root directory for your package. 
 2. Create a new clean branch (e.g. `git checkout -b implement-autobuild`). 
@@ -42,7 +42,7 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
 
 Once the PR is merged, the GitHub actions should run automatically whenever code is pushed to `dev` or `master`.
 
-## Sample PR text
+## Appendix 1 - Sample PR text
 ```
 # Overview
 
@@ -52,3 +52,33 @@ Set up automatic builds whenever code is pushed to `Dev` or `master` branches us
 
 Confirm that actions ran as expected on pushes to the `implement-autobuild` branch, and that there is a `.tar.gz` file in the `dev` folder of the `autobuild` branch. If additional confirmation is desired, you can manually trigger the github action or push another commit to this branch, and confirm that the action is re-run. 
 ```
+
+Appendix 2 - Set-up script
+
+```
+
+git checkout -b implement-autobuild
+
+# Initialize empty autobuild branch
+git checkout --orphan autobuild
+git reset --hard
+git commit --allow-empty -m "Init autobuild"
+git push --set-upstream origin autobuild
+
+# set up separate worktree for builds
+git checkout implement-autobuild
+rm -rf build
+git worktree add build autobuild
+echo "build" >> .gitignore
+
+# copy github action scripts to repo 
+mkdir .github
+mkdir .github/workflows
+curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-dev.yaml" > "./.github/workflows/R-build-dev.yaml"
+curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-master.yaml" > "./.github/workflows/R-build-master.yaml"
+git add -A
+git commit -a -m "set up autobuild for GitHub actions"
+git push --set-upstream origin implement-autobuild
+
+```
+
