@@ -21,7 +21,7 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
     - `git commit --allow-empty -m "Init autobuild"`
     - `git push --set-upstream origin autobuild`
 5. Switch back to your previous branch
-    - `git checkout -b implement-autobuild`
+    - `git checkout implement-autobuild`
 6. Mount the branch in to a subdirectory using `git worktree` (make sure the subdirectory is empty first!).
     - `rm -rf build`
     - `git worktree add build autobuild`
