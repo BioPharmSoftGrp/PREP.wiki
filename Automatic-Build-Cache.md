@@ -35,8 +35,8 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
     - `curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-master.yaml" > "./.github/workflows/R-build-master.yaml"`
 10. Commit and push the code to your new branch
     - `git add -A`
-    - `git commit -a -m "set up autobuild for GitHub actions`
-    - `git push --set-uptream origin implement-autobuild` 
+    - `git commit -a -m "set up autobuild for GitHub actions"`
+    - `git push --set-upstream origin implement-autobuild` 
 11. Set up a PR on github to merge the branch in to dev. Once the PR is merged, the GitHub actions should run automatically whenever code is pushed to `dev` or `master`. 
 
 
