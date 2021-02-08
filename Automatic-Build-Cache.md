@@ -38,7 +38,7 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
     - `git add -A`
     - `git commit -a -m "set up autobuild for GitHub actions"`
     - `git push --set-upstream origin implement-autobuild` 
-12. Set up a PR on github to merge the branch in to dev.  Sample PR text is below. 
+12. Set up a PR on github to merge the `implement-autobuild` branch in to `dev`.  Sample PR text is below. 
 
 Once the PR is merged, the GitHub actions should run automatically whenever code is pushed to `dev` or `master`.
 
