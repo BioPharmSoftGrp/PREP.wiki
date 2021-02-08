@@ -33,12 +33,22 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
 9. Download the GitHub action YAML files from PREP to your repo with the following commands: 
     - `curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-dev.yaml" > "./.github/workflows/R-build-dev.yaml"`
     - `curl -X GET "https://raw.githubusercontent.com/BioPharmSoftGrp/PREP/master/.github/workflows/R-build-master.yaml" > "./.github/workflows/R-build-master.yaml"`
-10. Commit and push the code to your new branch
+10. Confirm that the files were created as expected in the `/.github/workflows/` folder and that the default branch names on lines 10/11 match the names in your repo (e.g. `master` vs. `main` and `dev` vs. `Dev`)
+11. Commit and push the code to your new branch
     - `git add -A`
     - `git commit -a -m "set up autobuild for GitHub actions"`
     - `git push --set-upstream origin implement-autobuild` 
-11. Set up a PR on github to merge the branch in to dev. Once the PR is merged, the GitHub actions should run automatically whenever code is pushed to `dev` or `master`. 
+12. Set up a PR on github to merge the branch in to dev.  Sample PR text is below. 
 
+Once the PR is merged, the GitHub actions should run automatically whenever code is pushed to `dev` or `master`.
 
+# Sample PR text
+```
+# Overview
 
+Set up automatic builds whenever code is pushed to `Dev` or `master` branches using standard Prep process. See [this page](https://github.com/BioPharmSoftGrp/PREP/wiki/Automatic-Build-Cache) for details. 
 
+# Test Notes
+
+Confirm that actions ran as expected on pushes to the `implement-autobuild` branch, and that there is a `.tar.gz` file in the `dev` folder of the `autobuild` branch. If additional confirmation is desired, you can manually trigger the github action or push another commit to this branch, and confirm that the action is re-run. 
+```
