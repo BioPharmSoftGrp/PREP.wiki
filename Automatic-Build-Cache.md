@@ -42,7 +42,7 @@ This automated cache can be set up for any R package hosted on GitHub. We may ev
 
 Once the PR is merged, the GitHub actions should run automatically whenever code is pushed to `dev` or `master`.
 
-# Sample PR text
+## Sample PR text
 ```
 # Overview
 
